@@ -1,0 +1,24 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Conseils Pignada</title>
+    <link>{{ site.url }}/conseils/</link>
+    <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Guides simples pour les commerçants et activités de loisirs : site internet, Google, tourisme.</description>
+    <language>fr-FR</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+{%- assign conseils_tries = site.conseils | sort: "date" | reverse %}
+{%- for a in conseils_tries %}
+    <item>
+      <title>{{ a.titre | xml_escape }}</title>
+      <link>{{ site.url }}{{ a.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ a.url }}</guid>
+      <pubDate>{{ a.date | date_to_rfc822 }}</pubDate>
+      <description>{{ a.description | xml_escape }}</description>
+    </item>
+{%- endfor %}
+  </channel>
+</rss>

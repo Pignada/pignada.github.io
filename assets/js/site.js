@@ -31,8 +31,7 @@
   if (frame && range) {
     var setPos = function (v) { frame.style.setProperty("--pos", v + "%"); };
     range.addEventListener("input", function () { setPos(range.value); });
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var from = 86, to = 50, duration = 1400, start = null, touched = false;
       range.addEventListener("pointerdown", function () { touched = true; });
       setPos(from);
@@ -48,6 +47,79 @@
         });
       }, 500);
     }
+  }
+
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO = "IntersectionObserver" in window;
+
+  /* En-tête : ombre légère dès qu'on fait défiler */
+  var header = document.querySelector(".site-header");
+  var onScroll = function () {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle("is-scrolled", y > 8);
+    if (progress) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+    }
+  };
+  var progress = document.querySelector(".read-progress span");
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Apparition douce des blocs au défilement */
+  if (hasIO && !reduceMotion) {
+    var revealSel = ".section-head, .service, .asset, .plan, .care, .step, .work, .work-cta, .article-card, .option, .cta-band, .faq-list, .contact-info, .form";
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    document.querySelectorAll(revealSel).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) return; /* déjà visible : on ne cache rien */
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(revealSel); });
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.transitionDelay = Math.min(i, 4) * 70 + "ms";
+      el.classList.add("reveal");
+      revealIO.observe(el);
+    });
+  }
+
+  /* Menu : met en évidence la section affichée (accueil) */
+  var spyLinks = document.querySelectorAll('.site-nav a[href^="/#"]:not(.nav-cta)');
+  if (hasIO && spyLinks.length && document.getElementById("accueil")) {
+    var map = {};
+    spyLinks.forEach(function (a) {
+      var sec = document.getElementById(a.getAttribute("href").slice(2));
+      if (sec) map[sec.id] = a;
+    });
+    var spyIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var a = map[en.target.id];
+        if (a) a.classList.toggle("is-active", en.isIntersecting);
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(map).forEach(function (id) { spyIO.observe(document.getElementById(id)); });
+  }
+
+  /* Barre d'actions mobile : visible après le haut de page, masquée près du formulaire */
+  var bar = document.querySelector(".mobile-bar");
+  if (bar && hasIO) {
+    var heroVisible = true, contactVisible = false;
+    var update = function () { bar.classList.toggle("is-visible", !heroVisible && !contactVisible); };
+    var top = document.querySelector(".hero, .page-hero, .article-head, .legal-head, .nf");
+    var contact = document.getElementById("contact");
+    var barIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.target === top) heroVisible = en.isIntersecting;
+        if (en.target === contact) contactVisible = en.isIntersecting;
+      });
+      update();
+    });
+    if (top) barIO.observe(top); else heroVisible = false;
+    if (contact) barIO.observe(contact);
+    update();
   }
 
   /* Formulaire : pré-sélection du besoin */
@@ -72,20 +144,65 @@
   var status = document.getElementById("form-status");
   var emailTo = document.getElementById("contact-email").getAttribute("href").replace("mailto:", "");
 
+  var submitBtn = form.querySelector('button[type="submit"]');
+
+  /* Messages d'erreur sous chaque champ, affichés après un premier passage */
+  var MESSAGES = {
+    nom: "Indiquez votre nom.",
+    email: "Indiquez une adresse email valide, par exemple nom@exemple.fr.",
+    message: "Décrivez votre projet en quelques mots.",
+    consentement: "Cochez cette case pour que je puisse vous répondre."
+  };
+  var fieldError = function (input) {
+    var box = input.closest(".field, .consent");
+    if (!box) return true;
+    var err = box.querySelector(".field-error");
+    var ok = input.checkValidity();
+    if (!err) {
+      err = document.createElement("p");
+      err.className = "field-error";
+      err.id = input.id ? input.id + "-err" : "err-" + input.name;
+      box.appendChild(err);
+    }
+    err.textContent = ok ? "" : (MESSAGES[input.name] || "Ce champ est à compléter.");
+    if (ok) { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
+    else { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", err.id); }
+    return ok;
+  };
+  form.querySelectorAll("[required]").forEach(function (input) {
+    input.addEventListener("blur", function () { if (input.value || input.type === "checkbox") fieldError(input); });
+    input.addEventListener(input.type === "checkbox" ? "change" : "input", function () {
+      if (input.hasAttribute("aria-invalid")) fieldError(input);
+    });
+  });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     status.className = "form-status";
-    if (!form.checkValidity()) {
-      var firstInvalid = form.querySelector(":invalid");
-      status.textContent = "Merci de remplir les champs obligatoires : nom, email valide, message et accord.";
+    var firstInvalid = null;
+    form.querySelectorAll("[required]").forEach(function (input) {
+      if (!fieldError(input) && !firstInvalid) firstInvalid = input;
+    });
+    if (firstInvalid) {
+      status.textContent = "Merci de compléter les champs signalés.";
       status.classList.add("err");
-      if (firstInvalid) firstInvalid.focus();
+      firstInvalid.focus();
       return;
     }
     var data = new FormData(form);
 
+    /* Champ piège invisible : rempli uniquement par les robots */
+    if (data.get("_gotcha")) {
+      form.reset();
+      status.textContent = "Demande envoyée. Je vous réponds rapidement.";
+      status.classList.add("ok");
+      return;
+    }
+
     if (FORM_ENDPOINT) {
+      data.append("_subject", "Demande de devis : " + data.get("besoin"));
       status.textContent = "Envoi en cours…";
+      submitBtn.disabled = true;
       fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { "Accept": "application/json" } })
         .then(function (res) {
           if (!res.ok) throw new Error();
@@ -96,7 +213,8 @@
         .catch(function () {
           status.textContent = "L'envoi n'a pas fonctionné. Écrivez-moi directement à " + emailTo + ".";
           status.classList.add("err");
-        });
+        })
+        .then(function () { submitBtn.disabled = false; });
       return;
     }
 

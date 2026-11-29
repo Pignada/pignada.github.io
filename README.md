@@ -12,10 +12,11 @@ En ligne sur **https://pignada.github.io**, publié automatiquement par GitHub P
 | `mentions-legales.html` | Mentions légales et politique de confidentialité. |
 | `404.html` | Page affichée quand une adresse n'existe pas. |
 | `assets/css/site.css` | Styles communs à toutes les pages. |
-| `assets/js/site.js` | Scripts communs : menu mobile, comparateur avant/après, formulaire de contact. |
+| `assets/js/site.js` | Scripts communs : menu mobile, menu qui suit la section affichée, apparitions au défilement, barre d'actions sur téléphone, barre de lecture des articles, comparateur avant/après, formulaire de contact (vérification champ par champ et champ piège anti-robots). |
 | `assets/fonts/` | Police Schibsted Grotesk, hébergée sur le site (licence `OFL.txt`). |
 | `favicon.svg`, `assets/icons/`, `assets/og-image.png` | Icônes et image affichée quand le lien est partagé. |
 | `manifest.webmanifest`, `robots.txt`, `sitemap.xml` | Réglages pour les téléphones et les moteurs de recherche. |
+| `feed.xml` | Flux RSS des articles de conseils, mis à jour automatiquement. |
 
 ## Modifier le site
 
