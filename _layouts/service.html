@@ -2,20 +2,34 @@
 layout: base
 ---
 {%- if page.collection == "secteurs" -%}
-{%- assign autres = site.secteurs | sort: "ordre" -%}{%- assign parent_nom = "Votre activité" -%}{%- assign parent_url = "/#secteurs" -%}{%- assign autres_titre = "Les autres activités" -%}
+{%- assign autres = site.secteurs | sort: "ordre" -%}{%- assign parent_nom = "Votre activité" -%}{%- assign parent_url = "/#services" -%}{%- assign autres_titre = "Les autres activités" -%}
 {%- else -%}
 {%- assign autres = site.services | sort: "ordre" -%}{%- assign parent_nom = "Services" -%}{%- assign parent_url = "/#services" -%}{%- assign autres_titre = "Les autres services" -%}
 {%- endif -%}
 <main id="contenu">
   {% include fil.html parent_nom=parent_nom parent_url=parent_url nom=page.nom %}
-  <section class="page-hero">
-    <div class="wrap">
-      <h1>{{ page.h1 }}</h1>
-      <p class="hero-lead">{{ page.chapo }}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/?besoin={{ page.besoin }}#contact">Demander un devis gratuit</a>
-        <a class="btn btn-ghost" href="/#formules">Voir les formules</a>
+  <section class="page-hero{% if page.demo %} page-hero-demo{% endif %}">
+    <div class="wrap{% if page.demo %} page-hero-grid{% endif %}">
+      <div>
+        <h1>{{ page.h1 }}</h1>
+        <p class="hero-lead">{{ page.chapo }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/?besoin={{ page.besoin }}#contact">Demander un devis gratuit</a>
+          <a class="btn btn-ghost" href="/#formules">Voir les formules</a>
+        </div>
       </div>
+{%- if page.demo %}
+      <div class="hero-stage">
+        <p class="demo-caption">Démonstration, établissement fictif. Touchez <b>EN</b> pour l'anglais.</p>
+        <div class="phone phone-sm">
+          <div class="phone-screen">
+            <div class="demo-panel" tabindex="0" aria-label="Exemple de site">
+{% include {{ page.demo }} %}
+            </div>
+          </div>
+        </div>
+      </div>
+{%- endif %}
     </div>
   </section>
 

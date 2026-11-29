@@ -4,6 +4,7 @@ description: 'Création et refonte de site pour campings, gîtes et chambres d''
 nom: 'Campings et hébergements'
 ordre: 1
 besoin: creation
+demo: demo-camping.html
 resume: 'Un site qui donne envie de réserver en direct, en français et en anglais.'
 h1: 'Un site pour votre camping ou votre hébergement de vacances'
 chapo: 'Vos futurs vacanciers comparent plusieurs établissements sur leur téléphone avant de choisir. Votre site doit leur montrer en quelques secondes vos hébergements, vos équipements et vos disponibilités, et leur donner envie de réserver chez vous plutôt que sur une plateforme.'

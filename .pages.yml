@@ -39,6 +39,63 @@ content:
         type: string
         list: true
 
+  - name: avis
+    label: Avis clients
+    description: Vide, la section n'apparaît pas sur le site. Uniquement de vrais avis, avec l'accord du client.
+    type: file
+    path: _data/avis.yml
+    fields:
+      - name: avis
+        label: Avis
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Prénom et initiale
+            type: string
+          - name: etablissement
+            label: Établissement
+            type: string
+          - name: commune
+            label: Commune
+            type: string
+          - name: note
+            label: Note sur 5 (facultatif)
+            type: number
+          - name: texte
+            label: Avis
+            type: text
+
+  - name: realisations
+    label: Réalisations clients
+    description: Vide, la section n'apparaît pas sur le site.
+    type: file
+    path: _data/realisations.yml
+    fields:
+      - name: projets
+        label: Sites réalisés
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom de l'établissement
+            type: string
+          - name: activite
+            label: Activité
+            type: string
+          - name: commune
+            label: Commune
+            type: string
+          - name: texte
+            label: Ce qui a été fait
+            type: text
+          - name: image
+            label: Capture du site
+            type: image
+          - name: lien
+            label: Adresse du site
+            type: string
+
   - name: engagements
     label: Engagements et comparatif
     type: file

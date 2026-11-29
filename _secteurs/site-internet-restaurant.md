@@ -4,6 +4,7 @@ description: 'Création de site pour restaurants, bars, snacks et food trucks de
 nom: 'Restaurants et bars'
 ordre: 2
 besoin: creation
+demo: demo-resto.html
 resume: 'Votre carte, vos horaires et la réservation, lisibles en un coup d''œil sur téléphone.'
 h1: 'Un site pour votre restaurant, votre bar ou votre food truck'
 chapo: 'Avant de choisir où manger, on regarde la carte, les horaires et les photos, souvent depuis la plage ou la voiture. Votre site doit répondre à ces questions en quelques secondes, sans PDF illisible ni page qui tarde à charger.'

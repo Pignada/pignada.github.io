@@ -4,6 +4,7 @@ description: 'Création de site pour écoles de surf, locations de vélos, cano�
 nom: 'Activités de loisirs et locations'
 ordre: 3
 besoin: creation
+demo: demo-surf.html
 resume: 'Présentez vos activités, vos tarifs et vos créneaux, et facilitez la réservation.'
 h1: 'Un site pour votre activité de loisirs ou de location'
 chapo: 'Surf, vélo, canoë, paddle, accrobranche, sorties nature : vos clients décident souvent la veille, depuis leur téléphone. Votre site doit leur montrer vos activités, vos tarifs et comment réserver, simplement et en plusieurs langues.'

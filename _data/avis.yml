@@ -1,0 +1,9 @@
+# Avis clients affichés sur l'accueil.
+# Tant que la liste est vide, la section n'apparaît pas.
+# Ne mettre que de vrais avis, avec l'accord du client. Exemple :
+# - nom: Marie D.
+#   etablissement: Camping du Lac
+#   commune: Léon
+#   note: 5
+#   texte: Site livré avant la saison, et nos réservations en direct ont nettement augmenté.
+avis: []
