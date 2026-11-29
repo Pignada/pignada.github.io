@@ -1,0 +1,44 @@
+<div class="hero-stage" id="demos">
+  <div class="demo-tabs" role="tablist" aria-label="Exemples de sites par activité">
+    <button type="button" role="tab" id="tab-camping" aria-controls="demo-camping" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20L12 4l9 16H3z"/><path d="M12 20l-3-6h6l-3 6"/></svg>Camping
+    </button>
+    <button type="button" role="tab" id="tab-resto" aria-controls="demo-resto" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7h3"/></svg>Restaurant
+    </button>
+    <button type="button" role="tab" id="tab-surf" aria-controls="demo-surf" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M6 10c1-4 4-6 8-6"/></svg>Surf
+    </button>
+  </div>
+
+<p class="demo-caption">
+    Démonstrations, établissements fictifs. Touchez <b>EN</b> pour l'anglais.<br>
+{%- assign secteurs_tries = site.secteurs | sort: "ordre" %}
+    <a href="{{ secteurs_tries[0].url }}" data-for="demo-camping">Ce qu'un site de camping peut contenir</a>
+    <a href="{{ secteurs_tries[1].url }}" data-for="demo-resto" hidden>Ce qu'un site de restaurant peut contenir</a>
+    <a href="{{ secteurs_tries[2].url }}" data-for="demo-surf" hidden>Ce qu'un site d'activité de loisirs peut contenir</a>
+  </p>
+
+  <div class="phone">
+    <div class="phone-screen">
+
+      <!-- Camping du Lac (fictif) -->
+      <div class="demo-panel" role="tabpanel" id="demo-camping" aria-labelledby="tab-camping" tabindex="0">
+{% include demo-camping.html %}
+      </div>
+
+      <!-- Le Comptoir des Dunes (fictif) -->
+      <div class="demo-panel" role="tabpanel" id="demo-resto" aria-labelledby="tab-resto" tabindex="0" hidden>
+{% include demo-resto.html %}
+      </div>
+
+      <!-- Écume, école de surf (fictif) -->
+      <div class="demo-panel" role="tabpanel" id="demo-surf" aria-labelledby="tab-surf" tabindex="0" hidden>
+{% include demo-surf.html %}
+      </div>
+
+    </div>
+  </div>
+
+
+</div>

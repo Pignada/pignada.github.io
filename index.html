@@ -7,13 +7,20 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
 
   <!-- ================= ACCUEIL ================= -->
   <section class="hero" id="accueil">
+    <div class="landscape" aria-hidden="true">
+      <span class="land-sun"></span>
+      <span class="land-far"></span>
+      <span class="land-near"></span>
+      <span class="land-dune"></span>
+      <span class="land-ocean"></span>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>{{ site.data.accueil.titre }}</h1>
         <p class="hero-lead">{{ site.data.accueil.chapo }}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Demander un devis gratuit</a>
-          <a class="btn btn-ghost" href="#formules">Voir les formules</a>
+          <a class="btn btn-ghost" href="/diagnostic/">Faire le diagnostic de mon site</a>
         </div>
         <ul class="hero-points">
 {%- for p in site.data.accueil.points %}
@@ -21,73 +28,14 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
 {%- endfor %}
         </ul>
       </div>
-
-      <figure class="compare">
-        <div class="compare-frame" id="compare-frame">
-          <div class="browser-bar" aria-hidden="true">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">votre-site.fr</div>
-          </div>
-          <div class="compare-stage">
-            <div class="mock mock-before" aria-hidden="true">
-              <div class="old-banner">
-                <div class="old-title">Bienvenue sur le site du Camping du Lac !!!</div>
-                <div class="old-nav"><span>Accueil</span> | <span>Tarifs 2014</span> | <span>Plan d'accès</span> | <span>Livre d'or</span></div>
-              </div>
-              <div class="old-body">
-                <div class="old-side"><b>NOUVEAU !</b><br>Tarifs 2014 disponibles en PDF.<br><br>Ouvert d'avril à septembre.<br><br>Tél. sur la page contact.</div>
-                <div class="old-main">Le camping vous accueille dans un cadre agréable au bord du lac. Nous disposons d'emplacements, de mobil-homes et d'une piscine. Pour réserver merci de nous téléphoner aux heures d'ouverture ou d'envoyer un courrier.
-                  <div class="old-photo">photo_camping_01.jpg</div>
-                  Site optimisé pour Internet Explorer 6 en 800x600.
-                </div>
-              </div>
-              <div class="old-footer">Vous êtes le visiteur n° <span class="old-counter">004217</span><br>Dernière mise à jour : 12/03/2014</div>
-            </div>
-
-            <div class="mock mock-after cp" aria-hidden="true">
-              <div class="cp-util"><span>Ouvert d'avril à septembre</span><b>FR&nbsp;&nbsp;EN</b></div>
-              <div class="cp-nav">
-                <div class="cp-logo"><i></i>Camping du Lac</div>
-                <div class="cp-links"><span>Hébergements</span><span>Activités</span><span>Accès</span><b>Réserver</b></div>
-              </div>
-              <div class="cp-hero">
-                <div class="cp-sun"></div>
-                <div class="cp-pines"></div>
-                <div class="cp-lake"></div>
-                <div class="cp-panel"><small>Emplacements, mobil-homes et chalets</small><strong>Vos vacances au bord du lac</strong></div>
-              </div>
-              <div class="cp-book">
-                <div><small>Arrivée</small>12 juil.</div>
-                <div><small>Départ</small>19 juil.</div>
-                <div><small>Voyageurs</small>2 adultes, 2 enfants</div>
-                <b>Voir les disponibilités</b>
-              </div>
-              <div class="cp-tiles">
-                <div><i></i>Piscine chauffée<small>De mai à septembre</small></div>
-                <div><i></i>Location de vélos<small>Pistes au départ du camping</small></div>
-                <div><i></i>Snack et épicerie<small>Pain frais chaque matin</small></div>
-              </div>
-            </div>
-
-            <span class="compare-tag compare-tag-before">Avant</span>
-            <span class="compare-tag compare-tag-after">Après</span>
-            <div class="compare-handle" aria-hidden="true"></div>
-            <label class="sr-only" for="compare-range">Position du comparateur entre l'ancien site et sa refonte</label>
-            <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" step="1">
-          </div>
-        </div>
-        <figcaption>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
-          Faites glisser pour comparer un site daté et sa refonte. Exemple fictif.
-        </figcaption>
-      </figure>
+{% include demos.html %}
     </div>
   </section>
 
   <!-- ================= SERVICES ================= -->
-  <section class="section section-surface" id="services">
+  <section class="section" id="services">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head split-head">
         <h2>Tout ce qu'il faut pour être bien présent en ligne</h2>
         <p>Vous vous occupez de vos clients, je m'occupe de votre site : de sa création jusqu'aux mises à jour des années suivantes.</p>
       </div>
@@ -141,6 +89,90 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
           <a class="service-more" href="/services/maintenance-hebergement.html">Tout savoir sur l'hébergement</a>
         </article>
       </div>
+      <div class="by-activity">
+        <p>Pages dédiées à votre activité :</p>
+        <ul>
+{%- assign secteurs_tries = site.secteurs | sort: "ordre" %}
+{%- for s in secteurs_tries %}
+          <li><a href="{{ s.url }}">{{ s.nom }}</a></li>
+{%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFONTE ================= -->
+  <section class="section section-surface" id="refonte">
+    <div class="wrap refonte-grid">
+      <div class="refonte-text">
+        <h2>Votre site a pris un coup de vieux ?</h2>
+        <p>Textes dépassés, affichage illisible sur téléphone, tarifs d'il y a trois saisons : un site daté fait douter de l'établissement lui-même. Une refonte garde ce qui fonctionne et repart sur des bases solides.</p>
+        <ul class="check-list">
+          <li>Vos contenus repris, réorganisés et mis à jour</li>
+          <li>Les anciennes adresses redirigées, pour garder votre place sur Google</li>
+          <li>Un site rapide, lisible sur téléphone, facile à faire évoluer</li>
+        </ul>
+        <a class="btn btn-ghost" href="/services/refonte-site-internet.html">Tout savoir sur la refonte</a>
+      </div>
+      <figure class="compare">
+      <div class="compare-frame" id="compare-frame">
+        <div class="browser-bar" aria-hidden="true">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">votre-site.fr</div>
+        </div>
+        <div class="compare-stage">
+          <div class="mock mock-before" aria-hidden="true">
+            <div class="old-banner">
+              <div class="old-title">Bienvenue sur le site du Camping du Lac !!!</div>
+              <div class="old-nav"><span>Accueil</span> | <span>Tarifs 2014</span> | <span>Plan d'accès</span> | <span>Livre d'or</span></div>
+            </div>
+            <div class="old-body">
+              <div class="old-side"><b>NOUVEAU !</b><br>Tarifs 2014 disponibles en PDF.<br><br>Ouvert d'avril à septembre.<br><br>Tél. sur la page contact.</div>
+              <div class="old-main">Le camping vous accueille dans un cadre agréable au bord du lac. Nous disposons d'emplacements, de mobil-homes et d'une piscine. Pour réserver merci de nous téléphoner aux heures d'ouverture ou d'envoyer un courrier.
+                <div class="old-photo">photo_camping_01.jpg</div>
+                Site optimisé pour Internet Explorer 6 en 800x600.
+              </div>
+            </div>
+            <div class="old-footer">Vous êtes le visiteur n° <span class="old-counter">004217</span><br>Dernière mise à jour : 12/03/2014</div>
+          </div>
+
+          <div class="mock mock-after cp" aria-hidden="true">
+            <div class="cp-util"><span>Ouvert d'avril à septembre</span><b>FR&nbsp;&nbsp;EN</b></div>
+            <div class="cp-nav">
+              <div class="cp-logo"><i></i>Camping du Lac</div>
+              <div class="cp-links"><span>Hébergements</span><span>Activités</span><span>Accès</span><b>Réserver</b></div>
+            </div>
+            <div class="cp-hero">
+              <div class="cp-sun"></div>
+              <div class="cp-pines"></div>
+              <div class="cp-lake"></div>
+              <div class="cp-panel"><small>Emplacements, mobil-homes et chalets</small><strong>Vos vacances au bord du lac</strong></div>
+            </div>
+            <div class="cp-book">
+              <div><small>Arrivée</small>12 juil.</div>
+              <div><small>Départ</small>19 juil.</div>
+              <div><small>Voyageurs</small>2 adultes, 2 enfants</div>
+              <b>Voir les disponibilités</b>
+            </div>
+            <div class="cp-tiles">
+              <div><i></i>Piscine chauffée<small>De mai à septembre</small></div>
+              <div><i></i>Location de vélos<small>Pistes au départ du camping</small></div>
+              <div><i></i>Snack et épicerie<small>Pain frais chaque matin</small></div>
+            </div>
+          </div>
+
+          <span class="compare-tag compare-tag-before">Avant</span>
+          <span class="compare-tag compare-tag-after">Après</span>
+          <div class="compare-handle" aria-hidden="true"></div>
+          <label class="sr-only" for="compare-range">Position du comparateur entre l'ancien site et sa refonte</label>
+          <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" step="1">
+        </div>
+      </div>
+      <figcaption>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+        Faites glisser pour comparer un site daté et sa refonte. Exemple fictif.
+      </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -151,8 +183,9 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
         <h2>Un interlocuteur local, qui parle votre langue et celle de vos visiteurs</h2>
         <p>Pignada, c'est moi, Quentin. Je conçois des sites en HTML, CSS, JavaScript et PHP, et je travaille aussi avec WordPress quand vous voulez pouvoir modifier vos contenus vous-même.</p>
         <p>Je peux aussi <a href="/services/traduction-site-anglais.html">traduire votre site en anglais</a> pour accueillir les nombreux touristes étrangers qui passent par la côte landaise.</p>
+        <p class="about-name"><b>Pignada</b>, c'est la forêt de pins en gascon : celle qui borde la côte landaise, entre les lacs et l'océan.</p>
         <div class="about-sign">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="qb-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F7C9B"/><stop offset="1" stop-color="#095A73"/></linearGradient></defs><rect width="64" height="64" rx="8" fill="url(#qb-grad)"/><path d="M20.70 45.05V18.95H33.84Q38.57 18.95 40.93 20.94Q43.29 22.93 43.29 26.92Q43.29 30.89 40.71 32.89Q38.14 34.9 32.94 34.9H27.25V45.05ZM27.25 29.87H33.37Q35.02 29.87 35.91 29.10Q36.80 28.33 36.80 26.94Q36.80 25.58 35.92 24.77Q35.04 23.97 33.23 23.97H27.25Z" fill="#fff"/></svg>
+          {% include marque.html id="qb-grad-about" %}
           <div><strong>Quentin</strong><span>Fondateur de Pignada</span></div>
         </div>
       </div>
@@ -185,7 +218,7 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   {%- assign f = site.data.formules %}
   <section class="section section-surface" id="formules">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head split-head">
         <h2>{{ f.titre }}</h2>
         <p>{{ f.intro }}</p>
       </div>
@@ -241,7 +274,7 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   <!-- ================= MÉTHODE ================= -->
   <section class="section" id="methode">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head split-head">
         <h2>Comment se passe un projet</h2>
         <p>Vous savez à chaque étape où en est votre site, et rien n'est mis en ligne sans votre accord.</p>
       </div>
@@ -266,41 +299,107 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
     </div>
   </section>
 
-  <!-- ================= RÉALISATIONS ================= -->
-  <section class="section section-surface" id="realisations">
+  <!-- ================= ENGAGEMENTS ================= -->
+  <section class="section section-surface" id="engagements">
+    <div class="wrap">
+      <div class="section-head split-head">
+        <h2>Mes engagements, noir sur blanc</h2>
+        <p>Ce que vous pouvez attendre de moi, quel que soit votre projet.</p>
+      </div>
+      <ul class="promise-grid">
+{%- for e in site.data.engagements.engagements %}
+        <li class="promise"><h3>{{ e.titre }}</h3><p>{{ e.texte }}</p></li>
+{%- endfor %}
+      </ul>
+
+      <div class="compare-table-wrap">
+        <h3 class="pricing-label" id="comparatif">Indépendant, agence ou site à faire soi-même ?</h3>
+        <p class="compare-table-intro">Chaque solution a ses avantages. Voici, en général, ce qui les distingue pour un commerce ou une activité de loisirs.</p>
+        <div class="table-scroll" role="region" aria-labelledby="comparatif" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col" class="is-us">Pignada</th><th scope="col">Agence web</th><th scope="col">Créateur de site en ligne</th></tr>
+            </thead>
+            <tbody>
+{%- for l in site.data.engagements.comparatif %}
+              <tr><th scope="row">{{ l.critere }}</th><td class="is-us">{{ l.pignada }}</td><td>{{ l.agence }}</td><td>{{ l.soi_meme }}</td></tr>
+{%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AVIS (affichés dès qu'il y en a) ================= -->
+{%- assign avis = site.data.avis.avis | where_exp: "a", "a.texte" %}
+{%- if avis.size > 0 %}
+  <section class="section" id="avis">
     <div class="wrap">
       <div class="section-head">
-        <h2>Un aperçu de mon travail</h2>
-        <p>Mes premiers sites pour des commerces sont en préparation. En attendant, voici un projet qui montre ce que je sais construire.</p>
+        <h2>Ils m'ont confié leur site</h2>
       </div>
-      <div class="work-grid">
-        <article class="work">
-          <a class="work-thumb thumb-br" href="/realisations/blade-runner-2049/" tabindex="-1" aria-hidden="true">
-            <span class="status">Projet d'étude</span>
-            <div class="br-h"></div><div class="br-l"></div><div class="br-l b"></div>
-            <div class="br-card"></div>
-            <div class="br-line"></div>
-            <div class="br-dot" style="left:8%"></div><div class="br-dot" style="left:29%"></div><div class="br-dot on" style="left:50%"></div><div class="br-dot" style="left:71%"></div><div class="br-dot" style="left:92%"></div>
-          </a>
-          <h3>Site d'analyse sur Blade Runner 2049</h3>
-          <p>Six pages conçues sur mesure : frise chronologique interactive, fiches de personnages avec filtres, quiz, compte à rebours et ambiance animée. Un site de fan non officiel, réalisé pour apprendre et expérimenter.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Animations</li></ul>
-          <a class="btn btn-ghost work-link" href="/realisations/blade-runner-2049/">Voir le projet</a>
-        </article>
+      <div class="reviews">
+{%- for a in avis %}
+        <figure class="review">
+          {%- if a.note %}
+          <div class="review-stars" aria-label="{{ a.note }} sur 5">{% for i in (1..a.note) %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>{% endfor %}</div>
+          {%- endif %}
+          <blockquote><p>{{ a.texte }}</p></blockquote>
+          <figcaption><b>{{ a.nom }}</b>{{ a.etablissement }}{% if a.commune and a.commune != "" %}, {{ a.commune }}{% endif %}</figcaption>
+        </figure>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
+{%- endif %}
 
-        <article class="work-cta">
-          <h3>Votre commerce pourrait être le premier</h3>
-          <p>Camping, restaurant, location de vélos, activité nautique, artisan : parlons de ce dont vous avez besoin.</p>
-          <a class="btn btn-primary" href="#contact">Parler de mon projet</a>
-        </article>
+  <!-- ================= RÉALISATIONS CLIENTS (affichées dès qu'il y en a) ================= -->
+{%- assign projets = site.data.realisations.projets | where_exp: "p", "p.nom" %}
+{%- if projets.size > 0 %}
+  <section class="section section-divided" id="realisations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Réalisations</h2>
       </div>
+      <div class="client-grid">
+{%- for p in projets %}
+        <article class="client">
+          {%- if p.image and p.image != "" %}<img src="{{ p.image }}" alt="Page d'accueil du site {{ p.nom }}" loading="lazy" width="800" height="500">{% endif %}
+          <h3>{{ p.nom }}</h3>
+          <p class="client-type">{{ p.activite }}{% if p.commune and p.commune != "" %}, {{ p.commune }}{% endif %}</p>
+          {%- if p.texte %}<p>{{ p.texte }}</p>{% endif %}
+          {%- if p.lien and p.lien != "" %}<a href="{{ p.lien }}" rel="noopener">Voir le site</a>{% endif %}
+        </article>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
+{%- endif %}
+
+  <!-- ================= PROJET ÉDITORIAL ================= -->
+  <section class="section showcase" id="projet">
+    <div class="wrap showcase-grid">
+      <div>
+        <h2>Quand un projet demande plus qu'une vitrine</h2>
+        <p>Frise chronologique interactive, fiches filtrables, quiz, compte à rebours et ambiance animée : ce site éditorial de six pages consacré à <em>Blade Runner 2049</em> montre ce qu'on peut construire sur mesure, sans modèle tout fait.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Animations</li></ul>
+        <a class="btn btn-light" href="/realisations/blade-runner-2049/">Découvrir le site</a>
+        <p class="showcase-note">Projet personnel : site d'analyse non officiel, sans lien avec les ayants droit du film.</p>
+      </div>
+      <a class="work-thumb" href="/realisations/blade-runner-2049/" tabindex="-1" aria-hidden="true">
+        <div class="br-h"></div><div class="br-l"></div><div class="br-l b"></div>
+        <div class="br-card"></div>
+        <div class="br-line"></div>
+        <div class="br-dot" style="left:8%"></div><div class="br-dot" style="left:29%"></div><div class="br-dot on" style="left:50%"></div><div class="br-dot" style="left:71%"></div><div class="br-dot" style="left:92%"></div>
+      </a>
     </div>
   </section>
 
   <!-- ================= CONSEILS ================= -->
   <section class="section" id="conseils">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head split-head">
         <h2>Conseils pour les commerçants</h2>
         <p>Des guides simples pour mieux vous faire connaître en ligne, que vous ayez déjà un site ou non.</p>
       </div>
@@ -313,7 +412,7 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="section section-divided" id="faq">
+  <section class="section section-surface" id="faq">
     <div class="wrap faq-grid">
       <div class="faq-side">
         <h2>Questions fréquentes</h2>
@@ -327,7 +426,7 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   </section>
 
   <!-- ================= CONTACT ================= -->
-  <section class="section section-surface" id="contact">
+  <section class="section" id="contact">
     <div class="wrap contact-grid">
       <div class="contact-info">
         <h2>Parlons de votre projet</h2>
@@ -346,9 +445,19 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
             <div><small>Secteur</small><strong>{{ site.data.reglages.secteur }}</strong></div>
           </li>
         </ul>
+        <div class="zone">
+          <h3>Zone d'intervention</h3>
+          <p>Rendez-vous sur place dans tout le département, notamment à :</p>
+          <ul class="zone-list">
+{%- for v in site.data.reglages.communes %}
+            <li>{{ v }}</li>
+{%- endfor %}
+          </ul>
+          <p class="zone-note">Partout ailleurs, on travaille très bien par téléphone et en visio.</p>
+        </div>
       </div>
 
-      <form class="form" id="contact-form" novalidate data-endpoint="{{ site.data.reglages.formspree }}">
+      <form class="form" id="contact-form" novalidate data-endpoint="{{ site.data.reglages.formspree }}" data-diag='{{ site.data.diagnostic.questions | map: "question" | jsonify | escape }}'>
         <div class="form-row">
           <div class="field">
             <label for="f-name">Nom et prénom</label>
@@ -376,15 +485,24 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
             <option>Refonte d'un site existant</option>
             <option>Maintenance ou hébergement</option>
             <option>Traduction en anglais</option>
+            <option>Audit gratuit de mon site</option>
             <option>Autre demande</option>
           </select>
+        </div>
+        <div class="field field-site" id="field-site">
+          <label for="f-site-url">Adresse de votre site actuel <span class="opt">(facultatif)</span></label>
+          <input id="f-site-url" name="site_actuel" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-commerce.fr">
         </div>
         <div class="field">
           <label for="f-message">Votre message</label>
           <textarea id="f-message" name="message" required placeholder="Votre activité, votre site actuel s'il existe, ce que vous aimeriez avoir…"></textarea>
         </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-site">Ne pas remplir ce champ</label>
+          <input id="f-site" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <label class="consent">
-          <input type="checkbox" name="consentement" required>
+          <input id="f-consent" type="checkbox" name="consentement" required>
           <span>J'accepte que ces informations soient utilisées uniquement pour répondre à ma demande.</span>
         </label>
         <button class="btn btn-primary btn-block" type="submit">Envoyer ma demande</button>
@@ -399,7 +517,9 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   {"@type": "WebSite", "@id": "{{ site.url }}/#site", "name": "Pignada", "alternateName": ["Pignada – Création de sites web", "Pignada création de site web", "pignada.github.io"], "url": "{{ site.url }}/", "inLanguage": "fr"},
   {"@type": "ProfessionalService", "@id": "{{ site.url }}/#entreprise", "name": "Pignada – Création de sites web",
    "description": "Création, refonte, maintenance et hébergement de sites web pour les commerces locaux.",
-   "email": {{ site.data.reglages.email | jsonify }}, "telephone": "{% include tel.html %}", "areaServed": "Landes, France",
+   "email": {{ site.data.reglages.email | jsonify }}, "telephone": "{% include tel.html %}",
+   "areaServed": [{"@type": "AdministrativeArea", "name": "Landes"}{% for v in site.data.reglages.communes %}, {"@type": "City", "name": {{ v | jsonify }}}{% endfor %}],
+   "founder": {"@type": "Person", "name": "Quentin Bertails"},
    "url": "{{ site.url }}/", "logo": "{{ site.url }}/assets/icons/icon-512.png", "image": "{{ site.url }}/assets/og-image.png",
    "knowsLanguage": ["fr", "en"],
    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [

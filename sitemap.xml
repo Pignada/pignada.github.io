@@ -8,6 +8,11 @@ layout: null
 {%- for s in services_tries %}
   <url><loc>{{ site.url }}{{ s.url }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
 {%- endfor %}
+{%- assign secteurs_tries = site.secteurs | sort: "ordre" %}
+{%- for s in secteurs_tries %}
+  <url><loc>{{ site.url }}{{ s.url }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+  <url><loc>{{ site.url }}/diagnostic/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
   <url><loc>{{ site.url }}/conseils/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
 {%- for a in site.conseils %}
   <url><loc>{{ site.url }}{{ a.url }}</loc><lastmod>{{ a.date | date: "%Y-%m-%d" }}</lastmod></url>

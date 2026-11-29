@@ -1,0 +1,38 @@
+engagements:
+- titre: Une réponse sous 48 heures
+  texte: Chaque demande reçoit une réponse rapide, même en pleine saison.
+- titre: Un devis détaillé, gratuit
+  texte: Création, frais annuels et maintenance sont séparés ligne par ligne. Pas de frais cachés.
+- titre: Une maquette avant de commencer
+  texte: Vous validez l'allure du site avant le développement. Rien n'est mis en ligne sans votre accord.
+- titre: Un site qui vous appartient
+  texte: Nom de domaine à votre nom, fichiers et accès remis. Ni location, ni engagement de plusieurs années.
+- titre: Une maintenance sans engagement
+  texte: Elle se règle au mois et s'arrête quand vous voulez. Vous gardez votre site.
+- titre: Un site testé sur téléphone
+  texte: Rapidité, lisibilité et boutons d'appel sont vérifiés sur mobile avant la mise en ligne.
+comparatif:
+- critere: Votre interlocuteur
+  pignada: Une seule personne, du premier rendez-vous au suivi
+  agence: Un chef de projet et une équipe
+  soi_meme: Vous, avec une aide en ligne
+- critere: Rendez-vous sur place
+  pignada: Oui, dans les Landes
+  agence: Selon la distance
+  soi_meme: Non
+- critere: Textes et photos
+  pignada: Aide à la rédaction, photos sur place possibles
+  agence: Souvent proposés en option
+  soi_meme: À faire vous-même
+- critere: Version anglaise
+  pignada: Traduction relue, adaptée aux voyageurs
+  agence: Souvent confiée à un prestataire externe
+  soi_meme: Traduction automatique, en général
+- critere: Propriété du site
+  pignada: Tout à votre nom, fichiers compris
+  agence: Selon le contrat
+  soi_meme: Le site reste lié à la plateforme
+- critere: Votre temps
+  pignada: Quelques échanges et validations
+  agence: Quelques réunions et validations
+  soi_meme: Plusieurs jours de travail, puis l'entretien

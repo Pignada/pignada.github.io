@@ -33,6 +33,125 @@ content:
         label: Adresse Formspree
         description: Facultatif. Ex. https://formspree.io/f/abcd1234. Vide, le formulaire ouvre la messagerie du visiteur.
         type: string
+      - name: communes
+        label: Zone d'intervention (communes)
+        description: Affichées dans la section Contact de l'accueil et transmises à Google.
+        type: string
+        list: true
+
+  - name: avis
+    label: Avis clients
+    description: Vide, la section n'apparaît pas sur le site. Uniquement de vrais avis, avec l'accord du client.
+    type: file
+    path: _data/avis.yml
+    fields:
+      - name: avis
+        label: Avis
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Prénom et initiale
+            type: string
+          - name: etablissement
+            label: Établissement
+            type: string
+          - name: commune
+            label: Commune
+            type: string
+          - name: note
+            label: Note sur 5 (facultatif)
+            type: number
+          - name: texte
+            label: Avis
+            type: text
+
+  - name: realisations
+    label: Réalisations clients
+    description: Vide, la section n'apparaît pas sur le site.
+    type: file
+    path: _data/realisations.yml
+    fields:
+      - name: projets
+        label: Sites réalisés
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom de l'établissement
+            type: string
+          - name: activite
+            label: Activité
+            type: string
+          - name: commune
+            label: Commune
+            type: string
+          - name: texte
+            label: Ce qui a été fait
+            type: text
+          - name: image
+            label: Capture du site
+            type: image
+          - name: lien
+            label: Adresse du site
+            type: string
+
+  - name: engagements
+    label: Engagements et comparatif
+    type: file
+    path: _data/engagements.yml
+    fields:
+      - name: engagements
+        label: Engagements
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: texte
+            label: Texte
+            type: text
+      - name: comparatif
+        label: Tableau comparatif
+        type: object
+        list: true
+        fields:
+          - name: critere
+            label: Critère
+            type: string
+          - name: pignada
+            label: Pignada
+            type: string
+          - name: agence
+            label: Agence web
+            type: string
+          - name: soi_meme
+            label: Créateur de site en ligne
+            type: string
+
+  - name: diagnostic
+    label: Diagnostic gratuit (questions)
+    type: file
+    path: _data/diagnostic.yml
+    fields:
+      - name: questions
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question (réponse « Oui » = bon point)
+            type: string
+          - name: conseil
+            label: Conseil si « Non »
+            type: text
+          - name: lien
+            label: Lien vers une page utile
+            type: string
+          - name: lien_texte
+            label: Texte du lien
+            type: string
 
   - name: accueil
     label: Page d'accueil, en-tête
@@ -92,7 +211,7 @@ content:
             label: Besoin présélectionné dans le formulaire
             type: select
             options:
-              values: ["Création d'un site", "Refonte d'un site existant", "Maintenance ou hébergement", "Traduction en anglais", "Autre demande"]
+              values: ["Création d'un site", "Refonte d'un site existant", "Maintenance ou hébergement", "Traduction en anglais", "Audit gratuit de mon site", "Autre demande"]
       - name: apres
         label: Après la mise en ligne
         type: object
@@ -119,7 +238,7 @@ content:
             label: Besoin présélectionné dans le formulaire
             type: select
             options:
-              values: ["", "Création d'un site", "Refonte d'un site existant", "Maintenance ou hébergement", "Traduction en anglais", "Autre demande"]
+              values: ["", "Création d'un site", "Refonte d'un site existant", "Maintenance ou hébergement", "Traduction en anglais", "Audit gratuit de mon site", "Autre demande"]
       - name: note
         label: Note sous les formules
         type: text
@@ -224,6 +343,106 @@ content:
       - name: body
         label: Texte de la première section
         type: rich-text
+      - name: inclus_intro
+        label: « Ce qui est inclus », introduction
+        type: text
+      - name: inclus
+        label: Ce qui est inclus
+        type: string
+        list: true
+      - name: formules_titre
+        label: Formules, titre (facultatif)
+        type: string
+      - name: formules_intro
+        label: Formules, introduction
+        type: text
+      - name: formules
+        label: Formules (facultatif)
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom
+            type: string
+          - name: texte
+            label: Texte
+            type: text
+          - name: mise_en_avant
+            label: Mettre en avant
+            type: boolean
+      - name: etapes
+        label: Étapes
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: texte
+            label: Texte
+            type: text
+      - name: faq
+        label: Questions fréquentes
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: reponse
+            label: Réponse
+            type: text
+      - name: cta_titre
+        label: Bandeau final, titre
+        type: string
+      - name: cta_texte
+        label: Bandeau final, texte
+        type: text
+
+  - name: secteurs
+    label: Pages par activité (camping, restaurant…)
+    type: collection
+    path: _secteurs
+    filename: "{primary}.md"
+    view:
+      primary: nom
+      fields: [nom, ordre]
+    fields:
+      - name: nom
+        label: Nom de l'activité
+        type: string
+        required: true
+      - name: ordre
+        label: Ordre d'affichage
+        type: number
+      - name: besoin
+        label: Code du besoin (formulaire)
+        description: creation, refonte, maintenance ou traduction.
+        type: string
+      - name: title
+        label: Titre pour Google
+        type: string
+      - name: description
+        label: Description pour Google
+        type: text
+      - name: resume
+        label: Résumé (cartes)
+        type: text
+      - name: h1
+        label: Grand titre de la page
+        type: string
+      - name: chapo
+        label: Texte sous le titre
+        type: text
+      - name: pour_qui_titre
+        label: Titre de la première section
+        type: string
+      - name: body
+        label: Texte de la première section
+        type: rich-text
+      - name: inclus_titre
+        label: Titre de « Ce qui est inclus » (facultatif)
+        type: string
       - name: inclus_intro
         label: « Ce qui est inclus », introduction
         type: text

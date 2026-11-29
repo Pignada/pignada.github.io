@@ -1,0 +1,10 @@
+# Sites clients affichés sur l'accueil.
+# Tant que la liste est vide, la section n'apparaît pas.
+# Exemple :
+# - nom: Camping du Lac
+#   activite: Camping trois étoiles
+#   commune: Léon
+#   texte: Refonte complète, réservation en ligne et version anglaise.
+#   image: /assets/uploads/camping-du-lac.jpg
+#   lien: https://www.exemple.fr
+projets: []

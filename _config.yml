@@ -12,6 +12,9 @@ collections:
   conseils:
     output: true
     permalink: /conseils/:name:output_ext
+  secteurs:
+    output: true
+    permalink: /secteurs/:name:output_ext
 
 defaults:
   - scope:
@@ -24,6 +27,11 @@ defaults:
       type: conseils
     values:
       layout: article
+  - scope:
+      path: ""
+      type: secteurs
+    values:
+      layout: service
 
 exclude:
   - README.md
