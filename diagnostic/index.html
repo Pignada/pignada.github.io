@@ -1,0 +1,59 @@
+---
+layout: base
+title: 'Diagnostic gratuit : votre site est-il prêt pour la saison ? | Pignada'
+description: '10 questions pour évaluer votre site internet en 2 minutes : téléphone, rapidité, fiche Google, anglais, sécurité. Résultat immédiat et conseils concrets, sans inscription.'
+actif: diagnostic
+---
+{%- assign qs = site.data.diagnostic.questions -%}
+<main id="contenu">
+  {% include fil.html nom="Diagnostic gratuit" %}
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Votre site est-il prêt pour la saison ?</h1>
+      <p class="hero-lead">10 questions, 2 minutes. Vous obtenez un score et des conseils concrets pour votre site, tout de suite et sans inscription. Rien n'est enregistré.</p>
+    </div>
+  </section>
+
+  <section class="section section-surface diag-section">
+    <div class="wrap diag-grid">
+      <form class="diag" id="diag" novalidate>
+        <div class="diag-progress" aria-hidden="true"><span id="diag-bar"></span></div>
+        <p class="diag-count" id="diag-count" aria-live="polite">0 réponse sur {{ qs.size }}</p>
+        <fieldset class="diag-nosite">
+          <legend class="sr-only">Avez-vous un site ?</legend>
+          <label class="diag-switch"><input type="checkbox" id="diag-none"> Je n'ai pas encore de site</label>
+        </fieldset>
+        <ol class="diag-list" id="diag-list">
+{%- for q in qs %}
+          <li class="diag-q" data-conseil="{{ q.conseil | escape }}" data-lien="{{ q.lien }}" data-lien-texte="{{ q.lien_texte | escape }}">
+            <fieldset>
+              <legend>{{ q.question }}</legend>
+              <div class="diag-choices">
+                <label><input type="radio" name="q{{ forloop.index }}" value="1"><span>Oui</span></label>
+                <label><input type="radio" name="q{{ forloop.index }}" value="0"><span>Non</span></label>
+                <label><input type="radio" name="q{{ forloop.index }}" value="?"><span>Je ne sais pas</span></label>
+              </div>
+            </fieldset>
+          </li>
+{%- endfor %}
+        </ol>
+        <button class="btn btn-primary btn-block" type="submit">Voir mon résultat</button>
+      </form>
+
+      <aside class="diag-result" id="diag-result" tabindex="-1" hidden>
+        <div class="diag-score"><span id="diag-score">0</span><small>/{{ qs.size }}</small></div>
+        <h2 id="diag-title">Votre résultat</h2>
+        <p id="diag-text"></p>
+        <ul class="diag-advice" id="diag-advice"></ul>
+        <div class="diag-actions">
+          <a class="btn btn-primary" id="diag-cta" href="/?besoin=audit#contact">Demander un audit gratuit</a>
+          <button class="btn btn-ghost" type="button" id="diag-reset">Recommencer</button>
+        </div>
+        <p class="diag-note">L'audit gratuit, c'est un vrai regard sur votre site : je vous envoie une liste de points concrets à améliorer, que vous travailliez avec moi ou non.</p>
+      </aside>
+    </div>
+  </section>
+
+  {% include cta.html titre="Vous préférez en parler directement ?" texte="Décrivez votre site et votre activité : je vous réponds en général sous 48 heures." besoin="audit" %}
+</main>
+<script src="/assets/js/diagnostic.js" defer></script>

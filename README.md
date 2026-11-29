@@ -9,6 +9,7 @@ En ligne sur **https://pignada.github.io**, publié automatiquement par GitHub P
 |---|---|
 | `index.html` | Page d'accueil : services, formules, réalisation, conseils, questions, contact. |
 | `realisations/blade-runner-2049/` | Le projet d'étude (site d'analyse de fan), autonome, avec ses propres styles et scripts. Non indexé par Google. Aucune image ni réplique du film : à garder ainsi. |
+| `diagnostic/` | Diagnostic gratuit en 10 questions (« Votre site est-il prêt pour la saison ? »), avec score et conseils. Les questions se modifient dans **Diagnostic gratuit** de l'interface d'édition. |
 | `mentions-legales.html` | Mentions légales et politique de confidentialité. |
 | `404.html` | Page affichée quand une adresse n'existe pas. |
 | `assets/css/site.css` | Styles communs à toutes les pages. |
@@ -39,11 +40,19 @@ Le site est construit par Jekyll (intégré à GitHub Pages) :
 | `_data/accueil.yml`, `_data/formules.yml`, `_data/faq.yml` | Textes de la page d'accueil. |
 | `_conseils/*.md` | Un fichier par article. |
 | `_services/*.md` | Un fichier par page service. |
+| `_secteurs/*.md` | Une page par type d'activité (campings, restaurants, loisirs). |
+| `_data/engagements.yml`, `_data/diagnostic.yml` | Engagements et tableau comparatif de l'accueil ; questions du diagnostic. |
 | `_layouts/`, `_includes/` | Gabarits (mise en page commune, en-tête, pied de page). |
 | `index.html`, `conseils/index.html`, `mentions-legales.html`, `404.html` | Pages qui utilisent ces gabarits. |
 | `.pages.yml` | Configuration de l'interface d'édition. |
 
 La balise `google-site-verification` (dans `_includes/head.html`) ne doit jamais être supprimée.
+
+## Positionnement face à la concurrence (novembre 2026)
+
+- Les freelances et agences du secteur (Dax, Mont-de-Marsan, Hossegor, Capbreton) misent sur l'ancienneté, le nombre de clients et parfois un prix d'appel (« dès 800 € HT »).
+- Pignada se distingue par la spécialisation tourisme et loisirs (pages par activité), la version anglaise relue, la transparence (engagements écrits, site à votre nom, pas de location) et des outils gratuits (diagnostic, audit, guides).
+- Point faible à combler en priorité : les références clients et les avis Google.
 
 ## À faire
 
@@ -51,6 +60,8 @@ La balise `google-site-verification` (dans `_includes/head.html`) ne doit jamais
 - [ ] **Adresse** : la loi demande une adresse dans les mentions légales d'un site professionnel. La renseigner dans **Réglages du site** (une domiciliation suffit).
 - [ ] **Formspree** (facultatif) : créer un formulaire sur formspree.io, puis coller son adresse dans `FORM_ENDPOINT`, dans **Réglages du site** de l'interface d'édition (le texte des mentions légales s'adapte tout seul).
 - [ ] **Réalisations** : compléter par de vrais sites clients dès qu'ils existent, avec l'accord du client.
+- [ ] **Avis clients** : dès les premiers projets, demander un avis Google et l'ajouter au site (vrais avis uniquement).
+- [ ] **Prix « à partir de »** (facultatif) : la plupart des concurrents en affichent un ; à décider.
 - [ ] **Blade Runner, page Avis** : réécrire le texte avec ton propre ressenti (c'est présenté comme ton avis).
 - [ ] **Google Business Profile** : créer la fiche en « zone desservie » (l'adresse n'est pas affichée).
 - [ ] **Nom de domaine** (facultatif) : après achat, le renseigner dans Settings → Pages → Custom domain, puis remplacer `https://pignada.github.io` dans `_config.yml` et `robots.txt`.

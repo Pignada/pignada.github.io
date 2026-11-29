@@ -129,12 +129,34 @@
       creation: "Création d'un site",
       refonte: "Refonte d'un site existant",
       maintenance: "Maintenance ou hébergement",
-      traduction: "Traduction en anglais"
+      traduction: "Traduction en anglais",
+      audit: "Audit gratuit de mon site"
     };
-    var param = new URLSearchParams(window.location.search).get("besoin");
+    var params = new URLSearchParams(window.location.search);
+    var param = params.get("besoin");
     if (param && BESOINS[param]) select.value = BESOINS[param];
+
+    /* Champ « site actuel » : utile seulement si un site existe déjà */
+    var siteField = document.getElementById("field-site");
+    var toggleSite = function () {
+      if (siteField) siteField.hidden = select.value === "Création d'un site";
+    };
+    select.addEventListener("change", toggleSite);
+    toggleSite();
+
+    /* Résultat du diagnostic transmis par la page /diagnostic/ */
+    var diag = params.get("diag");
+    var msg = document.getElementById("f-message");
+    if (diag && msg && !msg.value) {
+      var parts = diag.split(":"), labels = [];
+      try { labels = JSON.parse(document.getElementById("contact-form").getAttribute("data-diag") || "[]"); } catch (err) {}
+      var weak = (parts[1] || "").split(",").filter(Boolean).map(function (n) { return labels[+n - 1]; }).filter(Boolean);
+      msg.value = "Résultat de mon diagnostic : " + parts[0] + "." +
+        (weak.length ? "\nJ'ai répondu « non » ou « je ne sais pas » à :\n- " + weak.join("\n- ") : "") +
+        "\n\nMon activité : ";
+    }
     document.querySelectorAll("[data-project]").forEach(function (btn) {
-      btn.addEventListener("click", function () { select.value = btn.getAttribute("data-project"); });
+      btn.addEventListener("click", function () { select.value = btn.getAttribute("data-project"); toggleSite(); });
     });
   }
 
@@ -224,7 +246,8 @@
       "Établissement : " + (data.get("etablissement") || "-") + "\n" +
       "Email : " + data.get("email") + "\n" +
       "Téléphone : " + (data.get("telephone") || "-") + "\n" +
-      "Besoin : " + data.get("besoin") + "\n\n" +
+      "Besoin : " + data.get("besoin") + "\n" +
+      "Site actuel : " + (data.get("site_actuel") || "-") + "\n\n" +
       data.get("message");
     window.location.href = "mailto:" + emailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     status.textContent = "Votre messagerie s'ouvre avec la demande prête à envoyer.";

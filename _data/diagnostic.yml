@@ -1,0 +1,43 @@
+# Questions du diagnostic gratuit (page /diagnostic/).
+# « conseil » s'affiche quand la réponse est « Non » ou « Je ne sais pas ».
+questions:
+- question: Votre site s'affiche bien sur téléphone, sans avoir à zoomer.
+  conseil: Une grande partie des visites se fait sur téléphone. Un site difficile à lire sur mobile fait fuir les clients en quelques secondes.
+  lien: /services/refonte-site-internet.html
+  lien_texte: La refonte de site
+- question: Il s'ouvre en moins de 3 secondes, même en 4G.
+  conseil: Un site lent perd des visiteurs avant même qu'ils voient votre offre, surtout en bord de plage ou de lac où la connexion est moyenne.
+  lien: /services/refonte-site-internet.html
+  lien_texte: La refonte de site
+- question: Vos horaires, tarifs et dates d'ouverture sont à jour.
+  conseil: Une information périmée coûte la confiance du client, ou un déplacement pour rien. Mettez-les à jour avant chaque saison.
+  lien: /conseils/informations-site-commerce.html
+  lien_texte: Les informations indispensables sur un site
+- question: On peut vous appeler ou vous écrire en un seul geste.
+  conseil: Un bouton d'appel et un formulaire bien visibles transforment une visite en contact. Sans eux, le client hésite et passe à autre chose.
+  lien: /services/creation-site-vitrine.html
+  lien_texte: La création de site vitrine
+- question: L'adresse de votre site affiche le cadenas (HTTPS).
+  conseil: Sans cadenas, les navigateurs affichent « Non sécurisé ». C'est mauvais pour la confiance et pour Google, et facile à corriger.
+  lien: /services/maintenance-hebergement.html
+  lien_texte: La maintenance et l'hébergement
+- question: Votre fiche Google est revendiquée et à jour.
+  conseil: Pour les recherches locales, la fiche Google est souvent vue avant votre site. Elle est gratuite et rapide à remplir.
+  lien: /conseils/fiche-google-commerce.html
+  lien_texte: Le guide de la fiche Google
+- question: Vos photos sont récentes, nettes et montrent vraiment votre établissement.
+  conseil: Les photos sont ce que les visiteurs regardent en premier. Des images récentes et lumineuses donnent envie de venir.
+  lien: /conseils/informations-site-commerce.html
+  lien_texte: Les informations indispensables sur un site
+- question: Les visiteurs étrangers trouvent l'essentiel en anglais.
+  conseil: Sur la côte landaise, une partie de la clientèle de l'été ne lit pas le français. Quelques pages en anglais suffisent souvent.
+  lien: /conseils/site-en-anglais-tourisme.html
+  lien_texte: Faut-il traduire son site en anglais ?
+- question: Le nom de domaine est à votre nom et vous avez tous les accès.
+  conseil: Sinon, vous dépendez entièrement de votre prestataire. Vérifiez auprès de lui à qui appartient votre adresse web.
+  lien: /conseils/prix-site-internet-commerce.html
+  lien_texte: Les pièges à éviter avant de signer
+- question: Votre site a été modifié il y a moins d'un an.
+  conseil: Un site qui ne bouge plus donne l'impression d'un établissement fermé. Des mises à jour régulières rassurent clients et moteurs de recherche.
+  lien: /services/maintenance-hebergement.html
+  lien_texte: La maintenance et l'hébergement

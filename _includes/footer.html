@@ -22,6 +22,16 @@
 {%- endfor %}
         </ul>
       </nav>
+      <nav class="footer-col" aria-label="Votre activité">
+        <h2>Votre activité</h2>
+        <ul>
+{%- assign secteurs_tries = site.secteurs | sort: "ordre" %}
+{%- for s in secteurs_tries %}
+          <li><a href="{{ s.url }}">{{ s.nom }}</a></li>
+{%- endfor %}
+          <li><a href="/diagnostic/">Diagnostic gratuit</a></li>
+        </ul>
+      </nav>
       <nav class="footer-col" aria-label="Conseils">
         <h2>Conseils</h2>
         <ul>

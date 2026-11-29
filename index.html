@@ -20,6 +20,10 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>{{ p }}</li>
 {%- endfor %}
         </ul>
+        <a class="hero-diag" href="/diagnostic/">
+          <span class="hero-diag-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+          <span><strong>Votre site est-il prêt pour la saison ?</strong> Faites le diagnostic gratuit en 2 minutes</span>
+        </a>
       </div>
 
       <figure class="compare">
@@ -144,8 +148,31 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
     </div>
   </section>
 
+  <!-- ================= SECTEURS ================= -->
+  <section class="section" id="secteurs">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Des sites pensés pour votre activité</h2>
+        <p>Un camping, un restaurant et une école de surf n'ont pas les mêmes clients ni les mêmes besoins. Je connais les questions que se posent vos visiteurs avant de venir.</p>
+      </div>
+      <div class="sector-grid">
+{%- assign secteurs_tries = site.secteurs | sort: "ordre" %}
+{%- for s in secteurs_tries %}
+        <a class="sector sector-{{ forloop.index }}" href="{{ s.url }}">
+          <span class="sector-art" aria-hidden="true"></span>
+          <span class="sector-body">
+            <h3>{{ s.nom }}</h3>
+            <span class="sector-text">{{ s.resume }}</span>
+            <span class="more">Voir ce que votre site peut contenir</span>
+          </span>
+        </a>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
+
   <!-- ================= À PROPOS ================= -->
-  <section class="section" id="a-propos">
+  <section class="section section-surface" id="a-propos">
     <div class="wrap about-grid">
       <div class="about-text">
         <h2>Un interlocuteur local, qui parle votre langue et celle de vos visiteurs</h2>
@@ -183,7 +210,7 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
 
   <!-- ================= FORMULES ================= -->
   {%- assign f = site.data.formules %}
-  <section class="section section-surface" id="formules">
+  <section class="section" id="formules">
     <div class="wrap">
       <div class="section-head">
         <h2>{{ f.titre }}</h2>
@@ -239,7 +266,7 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   </section>
 
   <!-- ================= MÉTHODE ================= -->
-  <section class="section" id="methode">
+  <section class="section section-surface" id="methode">
     <div class="wrap">
       <div class="section-head">
         <h2>Comment se passe un projet</h2>
@@ -263,6 +290,38 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
           <p>Le site part en ligne. Je reste disponible pour les mises à jour et les questions.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ================= ENGAGEMENTS ================= -->
+  <section class="section" id="engagements">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Mes engagements, noir sur blanc</h2>
+        <p>Ce que vous pouvez attendre de moi, quel que soit votre projet.</p>
+      </div>
+      <ul class="promise-grid">
+{%- for e in site.data.engagements.engagements %}
+        <li class="promise"><h3>{{ e.titre }}</h3><p>{{ e.texte }}</p></li>
+{%- endfor %}
+      </ul>
+
+      <div class="compare-table-wrap">
+        <h3 class="pricing-label" id="comparatif">Indépendant, agence ou site à faire soi-même ?</h3>
+        <p class="compare-table-intro">Chaque solution a ses avantages. Voici, en général, ce qui les distingue pour un commerce ou une activité de loisirs.</p>
+        <div class="table-scroll" role="region" aria-labelledby="comparatif" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col" class="is-us">Pignada</th><th scope="col">Agence web</th><th scope="col">Créateur de site en ligne</th></tr>
+            </thead>
+            <tbody>
+{%- for l in site.data.engagements.comparatif %}
+              <tr><th scope="row">{{ l.critere }}</th><td class="is-us">{{ l.pignada }}</td><td>{{ l.agence }}</td><td>{{ l.soi_meme }}</td></tr>
+{%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -346,9 +405,19 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
             <div><small>Secteur</small><strong>{{ site.data.reglages.secteur }}</strong></div>
           </li>
         </ul>
+        <div class="zone">
+          <h3>Zone d'intervention</h3>
+          <p>Rendez-vous sur place dans tout le département, notamment à :</p>
+          <ul class="zone-list">
+{%- for v in site.data.reglages.communes %}
+            <li>{{ v }}</li>
+{%- endfor %}
+          </ul>
+          <p class="zone-note">Partout ailleurs, on travaille très bien par téléphone et en visio.</p>
+        </div>
       </div>
 
-      <form class="form" id="contact-form" novalidate data-endpoint="{{ site.data.reglages.formspree }}">
+      <form class="form" id="contact-form" novalidate data-endpoint="{{ site.data.reglages.formspree }}" data-diag='{{ site.data.diagnostic.questions | map: "question" | jsonify | escape }}'>
         <div class="form-row">
           <div class="field">
             <label for="f-name">Nom et prénom</label>
@@ -376,8 +445,13 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
             <option>Refonte d'un site existant</option>
             <option>Maintenance ou hébergement</option>
             <option>Traduction en anglais</option>
+            <option>Audit gratuit de mon site</option>
             <option>Autre demande</option>
           </select>
+        </div>
+        <div class="field field-site" id="field-site">
+          <label for="f-site-url">Adresse de votre site actuel <span class="opt">(facultatif)</span></label>
+          <input id="f-site-url" name="site_actuel" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-commerce.fr">
         </div>
         <div class="field">
           <label for="f-message">Votre message</label>
@@ -403,7 +477,9 @@ description: Création, refonte, maintenance et hébergement de sites web pour l
   {"@type": "WebSite", "@id": "{{ site.url }}/#site", "name": "Pignada", "alternateName": ["Pignada – Création de sites web", "Pignada création de site web", "pignada.github.io"], "url": "{{ site.url }}/", "inLanguage": "fr"},
   {"@type": "ProfessionalService", "@id": "{{ site.url }}/#entreprise", "name": "Pignada – Création de sites web",
    "description": "Création, refonte, maintenance et hébergement de sites web pour les commerces locaux.",
-   "email": {{ site.data.reglages.email | jsonify }}, "telephone": "{% include tel.html %}", "areaServed": "Landes, France",
+   "email": {{ site.data.reglages.email | jsonify }}, "telephone": "{% include tel.html %}",
+   "areaServed": [{"@type": "AdministrativeArea", "name": "Landes"}{% for v in site.data.reglages.communes %}, {"@type": "City", "name": {{ v | jsonify }}}{% endfor %}],
+   "founder": {"@type": "Person", "name": "Quentin Bertails"},
    "url": "{{ site.url }}/", "logo": "{{ site.url }}/assets/icons/icon-512.png", "image": "{{ site.url }}/assets/og-image.png",
    "knowsLanguage": ["fr", "en"],
    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [

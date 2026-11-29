@@ -1,9 +1,13 @@
 ---
 layout: base
 ---
-{%- assign autres = site.services | sort: "ordre" -%}
+{%- if page.collection == "secteurs" -%}
+{%- assign autres = site.secteurs | sort: "ordre" -%}{%- assign parent_nom = "Votre activité" -%}{%- assign parent_url = "/#secteurs" -%}{%- assign autres_titre = "Les autres activités" -%}
+{%- else -%}
+{%- assign autres = site.services | sort: "ordre" -%}{%- assign parent_nom = "Services" -%}{%- assign parent_url = "/#services" -%}{%- assign autres_titre = "Les autres services" -%}
+{%- endif -%}
 <main id="contenu">
-  {% include fil.html parent_nom="Services" parent_url="/#services" nom=page.nom %}
+  {% include fil.html parent_nom=parent_nom parent_url=parent_url nom=page.nom %}
   <section class="page-hero">
     <div class="wrap">
       <h1>{{ page.h1 }}</h1>
@@ -27,7 +31,7 @@ layout: base
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Ce qui est inclus</h2>
+        <h2>{{ page.inclus_titre | default: "Ce qui est inclus" }}</h2>
         <p>{{ page.inclus_intro }}</p>
       </div>
       <ul class="check-list cols">
@@ -87,7 +91,7 @@ layout: base
 
   <section class="section section-surface related">
     <div class="wrap">
-      <h2>Les autres services</h2>
+      <h2>{{ autres_titre }}</h2>
       <div class="article-cards">
 {%- for s in autres %}{% if s.url != page.url %}
         <a class="article-card" href="{{ s.url }}"><h3>{{ s.nom }}</h3><p>{{ s.resume }}</p><span class="more">En savoir plus</span></a>

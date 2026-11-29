@@ -15,9 +15,10 @@
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="/#services"{% if actif == "services" %} aria-current="page"{% endif %}>Services</a></li>
+        <li><a href="/#secteurs"{% if actif == "secteurs" %} aria-current="page"{% endif %}>Votre activité</a></li>
         <li><a href="/#formules">Formules</a></li>
         <li><a href="/conseils/"{% if actif == "conseils" %} aria-current="page"{% endif %}>Conseils</a></li>
-        <li><a href="/#faq">Questions</a></li>
+        <li><a href="/diagnostic/"{% if actif == "diagnostic" %} aria-current="page"{% endif %}>Diagnostic gratuit</a></li>
         <li><a class="nav-cta" href="/#contact">Demander un devis</a></li>
       </ul>
     </nav>
